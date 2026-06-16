@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  --azul-principal: #1B3A7A;
+  --azul-escuro: #0F2550;
+  --dourado: #C9963A;
+  --dourado-claro: #E8B86D;
+  --creme: #F5F0EB;
+  --branco: #FFFFFF;
+  --texto-escuro: #1A1A2E;
+  --hero-foto: url('/2025-04-04.png');
+}
+
+@theme {
+  --font-serif: "Playfair Display", Cormorant Garamond, Georgia, serif;
+  --font-sans: "Lato", "Source Sans Pro", system-ui, sans-serif;
+  
+  --color-azul-principal: var(--azul-principal);
+  --color-azul-escuro: var(--azul-escuro);
+  --color-dourado: var(--dourado);
+  --color-dourado-claro: var(--dourado-claro);
+  --color-creme: var(--creme);
+  --color-branco: var(--branco);
+  --color-texto-escuro: var(--texto-escuro);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--texto-escuro);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar to match the premium gold concept */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--creme);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dourado);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--azul-principal);
+}
+
+/* Pulse animation for premium gold accent */
+@keyframes goldPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(201, 150, 58, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px rgba(201, 150, 58, 0.4);
+  }
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 2s infinite;
+}
+
+/* Pulse animation for WhatsApp green floating button */
+@keyframes greenPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px 5px rgba(37, 211, 102, 0.4);
+  }
+}
+
+.animate-green-pulse {
+  animation: greenPulse 2s infinite;
+}
+
+/* Custom Premium Hero CSS Layout */
+.hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  min-height: 100vh;
+  background-color: #0F2550;
+  align-items: center;
+  overflow: hidden;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-content {
+  padding: 20px 40px 120px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* ensures left alignment of all children on desktop */
+  gap: 24px;
+  z-index: 2;
+}
+
+.hero-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  background: #0F2550;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-photo-wrapper {
+  position: relative;
+  width: 420px;
+  height: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #C9963A; /* borda dourada */
+  box-shadow: 12px 12px 0px #C9963A; /* sombra deslocada dourada */
+  z-index: 2;
+}
+
+.hero-photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  background-size: cover;
+  background-position: center 20%;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    max-width: 100vw;
+    width: 100%;
+  }
+  
+  .hero-content {
+    padding: 30px 1.25rem 60px 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 2;
+    background: transparent;
+  }
+
+  .hero-title {
+    font-size: 1.85rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-content > * {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+  }
+  
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    padding: 0;
+  }
+  
+  .hero-photo-wrapper {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 37, 80, 0.85); /* custom dark overlay on mobile */
+    z-index: 3;
+    pointer-events: none;
+  }
+}
+
+/* Premium Typography and Elements */
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.hero-title .white-text {
+  color: #FFFFFF;
+}
+
+.hero-title .gold-text {
+  color: #C9963A;
+}
+
+.hero-subtitle, .hero p, .hero-description {
+  font-family: 'Lato', 'Source Sans Pro', sans-serif;
+  font-weight: 300; /* leve e elegante */
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  font-style: normal; /* remover itálico se houver */
+  letter-spacing: 0.01em;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  white-space: nowrap; /* NUNCA quebrar texto */
+  text-transform: none; /* sem maiúsulas */
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary { 
+  background: #C9963A; 
+  color: white; 
+  border: none; 
+}
+
+.btn-primary:hover {
+  background: #E8B86D;
+  color: #0F2550;
+  transform: translateY(-1px);
+}
+
+.btn-secondary { 
+  background: transparent; 
+  color: white; 
+  border: 2px solid white; 
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+
